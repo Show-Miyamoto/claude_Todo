@@ -1,7 +1,7 @@
 name: Deploy to Cloudflare
 on:
-  push:
-    branches: [main]
+  # Manual only: run from the Actions tab. Pushes to main do not deploy.
+  workflow_dispatch:
 
 concurrency:
   group: void-cloudflare-deploy-${{ github.repository }}-${{ github.ref }}
