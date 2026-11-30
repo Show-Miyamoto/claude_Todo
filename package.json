@@ -28,6 +28,9 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "vite": "$vite"
+    "vite": "$vite",
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
   }
 }
