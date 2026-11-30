@@ -8,3 +8,8 @@
   margin: 2rem auto;
   padding: 0 1rem;
 }
+
+.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
