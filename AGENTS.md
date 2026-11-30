@@ -33,4 +33,5 @@ test: npm test
 lint: npm run lint
 つまずきメモ（エージェントが間違えたら、ここかルールに追記する）
 - WSLで `vp lint` が `panicked at crates/oxc_allocator/src/pool/fixed_size.rs` で落ちる: lint設定のJSプラグインが大きな仮想メモリを確保し、`vm.overcommit_memory=0` だと拒否される。PowerShellで `wsl -u root sysctl -w vm.overcommit_memory=1` を実行する（WSL再起動で戻るので毎回必要）。
+- `tests/` を作ったのに lint が `no-unsafe-call`（`error` 型）で落ちる: `tsconfig.json` の `include` に入っていないディレクトリは、型を使う lint で型が解決されない。新しいディレクトリを足したら `include` にも足す。
 <!--/injected-by-void-->
