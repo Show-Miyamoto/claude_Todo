@@ -1,11 +1,11 @@
 # API 実装プラン（未着手）
 
-作成: 2026-11-30 / 状態: ステップ1完了（未コミット）・**ステップ2の承認待ち**
+作成: 2026-11-30 / 状態: API 全ステップ完了（ステップ2・3は未コミット）。次は画面から API を呼ぶ部分（別機能）
 
 ## 現在地
 
 - 完了: `todos` テーブル（`db/schema.ts`、マイグレーション、seed）、README（commit `9a6c034` で push 済み）
-- 次: 下記ステップ2から。着手前にユーザーの承認を取る（AGENTS.md の Plan → 承認 → 実装 → テスト → lint）
+- 次: 画面（`pages/`）から API を呼ぶ部分。着手前にプランを提示して承認を取る
 - 参照したドキュメント: `node_modules/void/docs/guide/server-routing.md`、`guide/testing.md`、`guide/database.md`（Schema-Derived Validators）
 
 ## エンドポイント（`routes/api/todos/`）
@@ -47,8 +47,8 @@ API の実際の動作は `npm run dev` + `curl` で手動確認する。
 ## 進め方（1機能ずつ。各ステップで test → lint → curl で確認）
 
 1. [x] 一覧と追加（GET と POST、`createTodoSchema`、そのテスト）
-2. [ ] 完了切り替え（PATCH、`updateTodoSchema` と `todoParamsSchema`、そのテスト）
-3. [ ] 削除（DELETE）
+2. [x] 完了切り替え（PATCH、`updateTodoSchema` と `todoParamsSchema`、そのテスト）
+3. [x] 削除（DELETE）
 
 画面（`pages/`）から API を呼ぶ部分は別機能として後で扱う。
 

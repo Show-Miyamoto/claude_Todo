@@ -16,3 +16,13 @@ export const PATCH = defineHandler.withValidator({
   }
   return updated;
 });
+
+export const DELETE = defineHandler.withValidator({
+  params: todoParamsSchema,
+})(async (c, { params }) => {
+  const [deleted] = await db.delete(todos).where(eq(todos.id, params.id)).returning();
+  if (!deleted) {
+    return c.json({ error: "Not found" }, 404);
+  }
+  return null;
+});
