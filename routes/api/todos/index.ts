@@ -3,7 +3,7 @@ import { defineHandler } from "void";
 import { db } from "void/db";
 
 export const GET = defineHandler(async () => {
-  return await db.select().from(todos).orderBy(todos.id);
+  return await db.select().from(todos).orderBy(todos.completed, todos.id);
 });
 
 export const POST = defineHandler.withValidator({

@@ -12,7 +12,7 @@
 
 | メソッド | パス | 内容 | レスポンス |
 | --- | --- | --- | --- |
-| GET | `/api/todos` | 一覧（`id` 昇順） | `Todo[]` |
+| GET | `/api/todos` | 一覧（未完了が先、その中で `id` 昇順） | `Todo[]` |
 | POST | `/api/todos` | 追加 `{ title }` | 作成した `Todo`（201） |
 | PATCH | `/api/todos/:id` | 完了切り替え `{ completed }` | 更新後の `Todo` / 404 |
 | DELETE | `/api/todos/:id` | 削除 | 204 / 404 |
