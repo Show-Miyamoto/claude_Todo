@@ -1,12 +1,9 @@
 import { defineSeed } from "void/seed";
-import type { messages } from "./schema";
+import type { todos } from "./schema";
 
-const SAMPLE_MESSAGES = ["Hello from Void"];
-
-export default defineSeed<{ messages: typeof messages }>(async ({ db, schema }) => {
-  await db.insert(schema.messages).values(
-    SAMPLE_MESSAGES.map((text) => ({
-      text,
-    })),
-  );
+export default defineSeed<{ todos: typeof todos }>(async ({ db, schema }) => {
+  await db.insert(schema.todos).values([
+    { title: "Voidのドキュメントを読む" },
+    { title: "Todoアプリを作る", completed: true },
+  ]);
 });
