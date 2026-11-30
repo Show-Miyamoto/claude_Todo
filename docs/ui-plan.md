@@ -12,7 +12,10 @@
 ## ファイル
 
 - `pages/index.server.ts` … `loader` が `{ todos }` を返す。型は `InferProps`
-- `pages/index.tsx` … 追加フォーム（`maxLength=200`、空白だけなら押せない）、チェックボックス（PATCH）、削除ボタン（DELETE）、失敗時に1行のエラー表示
+- `pages/index.tsx` … API 呼び出し・`router.refresh()`・失敗時に1行のエラー表示。下の2つのコンポーネントを並べる
+- `src/components/TodoForm.tsx` … 追加フォーム（`maxLength=200`、空白だけなら押せない）。入力中の文字はこの中の state で持つ
+- `src/components/TodoItem.tsx` … 1件分（チェックボックスで PATCH、削除ボタンで DELETE）。`todo` の型は loader から推論した `Props["todos"][number]`
+- コンポーネントを `pages/` に置かないのは、`pages/` の下のファイルがページ（URL）として扱われるため
 - `pages/style.css` … 完了した Todo に `.done`（取り消し線）
 
 ## 参照したドキュメント
