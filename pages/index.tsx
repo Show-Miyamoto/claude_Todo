@@ -1,12 +1,12 @@
 import { useRouter } from "@void/react";
 import { useState } from "react";
-import { fetch } from "void/client";
+import { auth, fetch } from "void/client";
 import { TodoForm } from "../src/components/TodoForm";
 import { TodoItem } from "../src/components/TodoItem";
 import type { Props } from "./index.server";
 import "./style.css";
 
-export default function HomePage({ todos }: Props) {
+export default function HomePage({ email, todos }: Props) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
 
@@ -20,6 +20,15 @@ export default function HomePage({ todos }: Props) {
   return (
     <main className="app">
       <h1>Todo</h1>
+      <p>
+        {email}{" "}
+        <button
+          type="button"
+          onClick={() => void auth.signOut().then(() => router.visit("/login"))}
+        >
+          ログアウト
+        </button>
+      </p>
       <TodoForm
         onAdd={(title, onSuccess) =>
           run(async () => {

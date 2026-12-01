@@ -1,9 +1,5 @@
 import { defineSeed } from "void/seed";
-import type { todos } from "./schema";
 
-export default defineSeed<{ todos: typeof todos }>(async ({ db, schema }) => {
-  await db.insert(schema.todos).values([
-    { title: "Voidのドキュメントを読む" },
-    { title: "Todoアプリを作る", completed: true },
-  ]);
-});
+// Todo には持ち主（user_id）が必要なので、seed では何も入れない。
+// 画面から新規登録してから Todo を追加する。
+export default defineSeed(async () => {});
