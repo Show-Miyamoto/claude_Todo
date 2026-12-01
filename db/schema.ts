@@ -15,9 +15,21 @@ export const todos = sqliteTable("todos", {
 });
 
 export const createTodoSchema = createInsertSchema(todos, {
-  title: (schema) => schema.trim().min(1).max(200),
+  title: (schema) =>
+    schema.trim().min(1, "タイトルを入力してください").max(200, "200文字以内で入力してください"),
 }).pick({ title: true });
 
-export const updateTodoSchema = z.object({ completed: z.boolean() });
+export const updateTodoSchema = z
+  .object({
+    completed: z.boolean().optional(),
+    title: createTodoSchema.shape.title.optional(),
+  })
+  .refine((body) => body.completed !== undefined || body.title !== undefined, {
+    message: "completed か title が必要です",
+  });
+
+export const updateAllTodosSchema = z.object({ completed: z.boolean() });
+
+export const deleteTodosQuerySchema = z.object({ completed: z.literal("true") });
 
 export const todoParamsSchema = z.object({ id: z.coerce.number().int().positive() });

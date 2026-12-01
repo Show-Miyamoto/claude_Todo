@@ -1,4 +1,10 @@
-import { createTodoSchema, todoParamsSchema, updateTodoSchema } from "@schema";
+import {
+  createTodoSchema,
+  deleteTodosQuerySchema,
+  todoParamsSchema,
+  updateAllTodosSchema,
+  updateTodoSchema,
+} from "@schema";
 import { describe, expect, it } from "vite-plus/test";
 
 describe("createTodoSchema", () => {
@@ -20,6 +26,15 @@ describe("createTodoSchema", () => {
     const result = createTodoSchema.parse({ title: "x", id: 99, createdAt: "2000-01-01" });
     expect(result).toEqual({ title: "x" });
   });
+
+  it("returns Japanese messages for empty or too long titles", () => {
+    expect(createTodoSchema.safeParse({ title: " " }).error?.issues[0]?.message).toBe(
+      "タイトルを入力してください",
+    );
+    expect(createTodoSchema.safeParse({ title: "a".repeat(201) }).error?.issues[0]?.message).toBe(
+      "200文字以内で入力してください",
+    );
+  });
 });
 
 describe("updateTodoSchema", () => {
@@ -30,7 +45,39 @@ describe("updateTodoSchema", () => {
   it("rejects a non-boolean completed", () => {
     expect(updateTodoSchema.safeParse({ completed: "true" }).success).toBe(false);
     expect(updateTodoSchema.safeParse({ completed: 1 }).success).toBe(false);
+  });
+
+  it("accepts title only, or title and completed together", () => {
+    expect(updateTodoSchema.parse({ title: "  new  " })).toEqual({ title: "new" });
+    expect(updateTodoSchema.parse({ title: "x", completed: false })).toEqual({
+      title: "x",
+      completed: false,
+    });
+  });
+
+  it("rejects an empty body", () => {
     expect(updateTodoSchema.safeParse({}).success).toBe(false);
+  });
+
+  it("validates title like createTodoSchema", () => {
+    expect(updateTodoSchema.safeParse({ title: "   " }).success).toBe(false);
+    expect(updateTodoSchema.safeParse({ title: "a".repeat(201) }).success).toBe(false);
+  });
+});
+
+describe("updateAllTodosSchema", () => {
+  it("requires a boolean completed", () => {
+    expect(updateAllTodosSchema.parse({ completed: true })).toEqual({ completed: true });
+    expect(updateAllTodosSchema.safeParse({}).success).toBe(false);
+    expect(updateAllTodosSchema.safeParse({ completed: "true" }).success).toBe(false);
+  });
+});
+
+describe("deleteTodosQuerySchema", () => {
+  it("accepts only completed=true", () => {
+    expect(deleteTodosQuerySchema.parse({ completed: "true" })).toEqual({ completed: "true" });
+    expect(deleteTodosQuerySchema.safeParse({ completed: "false" }).success).toBe(false);
+    expect(deleteTodosQuerySchema.safeParse({}).success).toBe(false);
   });
 });
 

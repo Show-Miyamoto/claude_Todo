@@ -10,7 +10,7 @@ export const PATCH = defineHandler.withValidator({
   const user = requireAuth(c);
   const [updated] = await db
     .update(todos)
-    .set({ completed: body.completed })
+    .set(body)
     .where(and(eq(todos.id, params.id), eq(todos.userId, user.id)))
     .returning();
   if (!updated) {
