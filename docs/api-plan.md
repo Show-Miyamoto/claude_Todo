@@ -54,5 +54,5 @@ API の実際の動作は `npm run dev` + `curl` で手動確認する。
 
 ## 再開時の注意
 
-- WSL を再起動していたら、lint の前に PowerShell で `wsl -d Ubuntu-24.04 -u root sysctl -w vm.overcommit_memory=1` を実行する（`-d` を付けないと既定のディストリにしか効かない）
+- lint に必要な `vm.overcommit_memory=1` は `/etc/sysctl.d/60-overcommit.conf` で恒久化済み（2026-12-02）。手順は README.md の「WSL での注意」を参照
 - Dependabot の中程度の脆弱性（esbuild <=0.24.2、drizzle-kit 経由）は `package.json` の `overrides` で esbuild を 0.25.12 に固定して解消済み（2026-11-30）: https://github.com/Show-Miyamoto/claude_Todo/security/dependabot/1

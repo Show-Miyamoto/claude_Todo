@@ -57,10 +57,11 @@ pages/           サーバーレンダリングされるページ
 
 ## WSL での注意
 
-WSL で `npm run lint` が `panicked at crates/oxc_allocator/src/pool/fixed_size.rs` で落ちる場合は、PowerShell で次を実行してください（WSL 再起動で元に戻るので毎回必要です）。
+WSL で `npm run lint` が `panicked at crates/oxc_allocator/src/pool/fixed_size.rs` で落ちる場合は、WSL のターミナルで次を一度だけ実行してください（systemd が有効なら、WSL の起動時に毎回適用されます）。
 
-```powershell
-wsl -d Ubuntu-24.04 -u root sysctl -w vm.overcommit_memory=1
+```sh
+echo 'vm.overcommit_memory = 1' | sudo tee /etc/sysctl.d/60-overcommit.conf
+sudo sysctl -p /etc/sysctl.d/60-overcommit.conf
 ```
 
-`-d` には自分のディストリ名を指定します（`wsl -l -v` で確認できます）。
+`cat /proc/sys/vm/overcommit_memory` が `1` なら有効です。この設定は WSL 全体に効きます。
