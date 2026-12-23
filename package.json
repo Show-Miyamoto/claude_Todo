@@ -3,14 +3,14 @@
     "@cloudflare/oxlint-config": "^0.2.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@void/react": "1.12.2",
+    "@void/react": "1.19.1",
     "drizzle-orm": "0.45.4",
     "miniflare": "5.20261123.1-beta",
     "oxc-transform-react": ">=0.152.0 <0.157.0",
     "typescript": "^7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plus": "1.8.0",
-    "void": "^1.12.2"
+    "void": "^1.19.1"
   },
   "name": "claude-todo",
   "private": true,
@@ -24,7 +24,7 @@
     "lint": "vp lint"
   },
   "dependencies": {
-    "hono": "^4.11.9",
+    "hono": "^4.13.28",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "zod": "^4.6.7"
